@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daffa Pratama | Portfolio</title>
+  <meta name="description" content="A clean portfolio for Daffa Pratama featuring analytics experience, UI exploration, and selected Dribbble projects." />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --bg-soft: #edf2ff;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: #ffffff;
+      --surface-dark: #111827;
+      --text: #0f172a;
+      --text-soft: #475569;
+      --text-faint: #64748b;
+      --line: rgba(15, 23, 42, 0.08);
+      --primary: #2563eb;
+      --primary-2: #60a5fa;
+      --accent: #14b8a6;
+      --shadow: 0 18px 50px rgba(15, 23, 42, 0.09);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --container: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(96, 165, 250, 0.16), transparent 28%),
+        radial-gradient(circle at top right, rgba(20, 184, 166, 0.12), transparent 24%),
+        linear-gradient(180deg, #fbfcff 0%, #f4f7fb 100%);
+      line-height: 1.6;
+    }
+
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font: inherit; }
+
+    .container {
+      width: min(calc(100% - 32px), var(--container));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: rgba(245, 247, 251, 0.72);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 14px 30px rgba(37, 99, 235, 0.28);
+      font-size: 0.92rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      transition: color 0.22s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button.primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      box-shadow: 0 16px 30px rgba(37, 99, 235, 0.22);
+    }
+    .button.secondary {
+      background: rgba(255,255,255,0.86);
+      border-color: var(--line);
+      color: var(--text);
+    }
+    .button.ghost {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: var(--line);
+      color: var(--text-soft);
+    }
+
+    .hero {
+      padding: 48px 0 26px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-main {
+      border-radius: 36px;
+      padding: 34px;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.14), transparent 34%),
+        linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.86));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      color: var(--text-faint);
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    .hero-main h1 {
+      margin: 0;
+      font-size: clamp(2.55rem, 5.4vw, 5rem);
+      line-height: 0.94;
+      letter-spacing: -0.06em;
+      max-width: 11ch;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), #0891b2 50%, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-main p {
+      margin: 18px 0 0;
+      max-width: 62ch;
+      color: var(--text-soft);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .hero-strip {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mini {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--line);
+    }
+
+    .mini strong {
+      display: block;
+      font-size: 1.2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-side {
+      border-radius: 32px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .profile-panel {
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(20,184,166,0.08));
+      border: 1px solid rgba(37,99,235,0.08);
+    }
+
+    .profile-panel h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.04em;
+    }
+
+    .profile-panel p {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--line);
+      color: var(--text-soft);
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      letter-spacing: -0.05em;
+    }
+
+    .section-head p {
+      margin: 8px 0 0;
+      color: var(--text-soft);
+      max-width: 64ch;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 430px);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel p {
+      margin: 0 0 14px;
+      color: var(--text-soft);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      border: 1px solid rgba(37, 99, 235, 0.08);
+      color: var(--text-soft);
+      font-size: 0.91rem;
+      font-weight: 600;
+    }
+
+    .skill-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .skill-stack h3,
+    .timeline-card h3,
+    .project-card h3,
+    .contact-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      letter-spacing: -0.03em;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-card {
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--text-faint);
+      font-size: 0.92rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.08);
+      color: #1d4ed8;
+      font-weight: 700;
+    }
+
+    .list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--text-soft);
+    }
+
+    .list li + li { margin-top: 8px; }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.74);
+      border-radius: 999px;
+      color: var(--text-soft);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: rgba(37,99,235,0.1);
+      border-color: rgba(37,99,235,0.14);
+      color: #1d4ed8;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84));
+      box-shadow: var(--shadow);
+    }
+
+    .project-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff 58%, #ecfeff);
+      display: grid;
+      place-items: center;
+    }
+
+    .project-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .project-card:hover .project-cover img { transform: scale(1.04); }
+
+    .cover-placeholder {
+      width: calc(100% - 34px);
+      height: calc(100% - 34px);
+      border-radius: 22px;
+      border: 1px dashed rgba(15, 23, 42, 0.16);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px;
+      color: var(--text-soft);
+      background: rgba(255,255,255,0.55);
+    }
+
+    .project-body {
+      padding: 0 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .project-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .project-index {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: rgba(37,99,235,0.08);
+      color: #1d4ed8;
+      font-weight: 800;
+    }
+
+    .project-body p {
+      margin: 0;
+      color: var(--text-soft);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .contact-card {
+      border-radius: 28px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .contact-card.primary {
+      background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(20,184,166,0.1), rgba(255,255,255,0.92));
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-link {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(15,23,42,0.06);
+      color: var(--text-soft);
+    }
+
+    .contact-link strong { color: var(--text); }
+
+    footer {
+      padding: 24px 0 42px;
+      color: var(--text-faint);
+      text-align: center;
+      font-size: 0.94rem;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(10px);
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(1120px, 100%);
+      max-height: min(90vh, 900px);
+      overflow: auto;
+      background: rgba(255,255,255,0.96);
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 28px;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.26);
+      padding: 20px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .modal-top h3 {
+      margin: 0;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      letter-spacing: -0.05em;
+    }
+
+    .close-btn {
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      color: var(--text-soft);
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 18px;
+    }
+
+    .viewer {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+
+.viewer-stage {
+  position: relative;
+  background: linear-gradient(135deg, #eaf2ff, #f8fbff);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  min-height: 320px;
+  height: min(54vh, 480px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+
+.viewer-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 0;
+  background: #fff;
+}
+
+.viewer-stage video,
+.viewer-stage iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  border-radius: 16px;
+}
+
+.viewer-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,0.7);
+  background: rgba(15, 23, 42, 0.6);
+  color: #fff;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.viewer-nav:hover {
+  transform: translateY(-50%) scale(1.04);
+  background: rgba(15, 23, 42, 0.78);
+}
+
+.viewer-nav.prev { left: 14px; }
+.viewer-nav.next { right: 14px; }
+
+.viewer-nav[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.viewer-zoom {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255,255,255,0.72);
+  background: rgba(15, 23, 42, 0.68);
+  color: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+}
+
+.viewer-stage:hover .viewer-zoom,
+.viewer-stage:focus-within .viewer-zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.viewer-zoom:hover {
+  background: rgba(15, 23, 42, 0.82);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox-content {
+  position: relative;
+  width: min(82vw, 980px);
+  height: min(78vh, 720px);
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-media {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.lightbox-media img,
+.lightbox-media video,
+.lightbox-media iframe {
+  max-width: 92%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  position: absolute;
+  border: 1px solid rgba(255,255,255,0.7);
+  background: rgba(15, 23, 42, 0.62);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lightbox-close {
+  top: 0;
+  right: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.lightbox-nav {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+}
+
+.lightbox-nav.prev { left: 16px; }
+.lightbox-nav.next { right: 16px; }
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgba(15, 23, 42, 0.82);
+}
+
+    .thumb-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0;
+      margin: 0;
+      align-items: center;
+    }
+
+    .thumb {
+      width: 84px;
+      min-width: 84px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #fff;
+      cursor: pointer;
+      padding: 0;
+      flex: 0 0 auto;
+    }
+
+    .thumb.active { border-color: var(--primary); }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .detail-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .detail-box {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      background: rgba(255,255,255,0.82);
+    }
+
+    .detail-box h4 {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+
+    .detail-box p,
+    .detail-box li {
+      margin: 0;
+      color: var(--text-soft);
+    }
+
+    .detail-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .detail-box ul li + li { margin-top: 8px; }
+
+    .kv {
+      display: grid;
+      gap: 10px;
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .kv-row strong { color: var(--text); }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .modal-grid,
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .nav,
+      .nav-links { flex-direction: column; align-items: flex-start; }
+      .nav { padding: 14px 0; }
+      .hero-main,
+      .hero-side,
+      .panel,
+      .timeline-card,
+      .project-body,
+      .contact-card,
+      .modal-card { padding: 18px; }
+      .hero-strip { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .project-body { padding: 0 18px 18px; }
+      .modal { padding: 10px; }
+      .viewer-stage {
+  min-height: 240px;
+  height: 42vh;
+  padding: 10px;
+}
+      .viewer-nav {
+        width: 40px;
+        height: 40px;
+      }
+      .viewer-zoom {
+  right: 10px;
+  bottom: 10px;
+  padding: 8px 12px;
+}
+      .lightbox {
+        padding: 14px;
+      }
+      .lightbox-content {
+  width: 100%;
+  height: min(72vh, 620px);
+}
+      .lightbox-close {
+        width: 40px;
+        height: 40px;
+      }
+      .lightbox-nav {
+        width: 42px;
+        height: 42px;
+      }
+      .lightbox-nav.prev { left: 8px; }
+      .lightbox-nav.next { right: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">DP</span>
+        <span>Daffa Pratama</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-main card">
+          
+          <h1>Design work and <span class="gradient-text">analytics thinking</span>.</h1>
+          <p>
+          I am Daffa Pratama, a data analyst with a strong focus on turning data into clear insights and practical solutions. This portfolio highlights selected work in analytics, dashboards, and data-driven projects.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://www.linkedin.com/in/daffa-pratama-8263ba224/" target="_blank" rel="noreferrer">View LinkedIn</a>
+            <a class="button primary" href="https://www.upwork.com/freelancers/~01d7069d89f3a67124" target="_blank" rel="noreferrer">View Upwork</a>
+            <a class="button ghost" href="#work">Open selected work</a>
+          </div>
+          <div class="hero-strip">
+            <div class="mini">
+              <strong>5</strong>
+              <span>selected portfolio projects</span>
+            </div>
+            <div class="mini">
+              <strong>SQL + Python</strong>
+              <span>Data Scientist expert</span>
+            </div>
+            <div class="mini">
+              <strong>Power BI + Excel</strong>
+              <span>Data analyst expert</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side card">
+          <div class="profile-panel">
+            
+            <h2>Data Analyst enthusiast</h2>
+            <p>Malang, Indonesia · Open to freelance and collaboration opportunities.</p>
+            <div class="meta-list">
+              <div class="meta-item"><span>Focus</span><strong>Data analytics, Data Science, Machine Learning</strong></div>
+              <div class="meta-item"><span>Main stack</span><strong>SQL, Python, Excel, Tableau, Power BI</strong></div>
+            </div>
+          </div>
+          <div class="panel" style="box-shadow:none; margin:0; padding:20px;">
+            <div class="eyebrow" style="margin-bottom:10px;">Quick links</div>
+            <div class="contact-list" style="margin-top:0;">
+              <a class="contact-link" href="mailto:dpratama0017@gmail.com">
+                <span>Email</span>
+                <strong>dpratama0017@gmail.com</strong>
+              </a>
+              <a class="contact-link" href="https://www.linkedin.com/in/daffa-pratama-8263ba224/" target="_blank" rel="noreferrer">
+                <span>LinkedIn</span>
+                <strong>/in/daffapratama</strong>
+              </a>
+              <a class="contact-link" href="https://www.upwork.com/freelancers/~01d7069d89f3a67124" target="_blank" rel="noreferrer">
+                <span>Upwork</span>
+                <strong>Daffa P.</strong>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About</h2>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+  I have a background in computer science with a strong focus on data analytics, business intelligence, and machine learning. In my projects, I have used Python, SQL, Excel, Streamlit, Tableau, Power BI, Pandas, Scikit-learn, Matplotlib, Jupyter Notebook, and MySQL to preprocess data, build predictive models, and develop dashboards that turn raw information into actionable insights.
+</p>
+
+<p>
+  I am particularly interested in solving business problems through data. My work includes HR analytics, employee attrition prediction, sales performance analysis, and interactive dashboard development, with an emphasis on clarity, usability, and decision support.
+</p>
+
+<p>
+  This portfolio is designed to showcase selected projects in a structured and practical way, allowing visitors to explore each case in detail through focused project views and supporting media.
+</p>
+          </div>
+
+          <div class="panel">
+            <div class="skill-stack">
+              <div>
+                <h3>Analytics toolkit</h3>
+                <div class="chips">
+                  <span class="chip">SQL</span>
+                  <span class="chip">Python</span>
+                  <span class="chip">Excel</span>
+                  <span class="chip">Tableau</span>
+                  <span class="chip">Power BI</span>
+                  <span class="chip">Streamlit</span>
+                </div>
+              </div>
+              <div>
+                <h3>Work style</h3>
+                <div class="chips">
+                  <span class="chip">Problem Solving</span>
+                  <span class="chip">Business Analysis</span>
+                  <span class="chip">Communication</span>
+                  <span class="chip">Stakeholder Alignment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Experience</h2>
+          </div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="meta-row">
+              <span class="pill">Mar 2024 - Sep 2024</span>
+              <span>Cikarang, West Java</span>
+            </div>
+            <h3>System Development Staff · PT. Hitachi Astemo Bekasi Mfg (Astra Group)</h3>
+            <ul class="list">
+              <li>Worked with stakeholders to analyze business processes and gather system requirements.</li>
+              <li>Documented end-to-end workflows with UML and translated system needs for development teams.</li>
+              <li>Built web-based internal solutions using PHP, HTML, CSS, and SQL.</li>
+              <li>Supported testing and bug fixing for smoother deployment.</li>
+            </ul>
+          </article>
+          <article class="timeline-card">
+            <div class="meta-row">
+              <span class="pill">Mar 2022 - Feb 2023</span>
+              <span>Kudus, Central Java</span>
+            </div>
+            <h3>Data Analyst Intern · PT. Hartono Istana Teknologi</h3>
+            <ul class="list">
+              <li>Processed large HR datasets using SQL and Excel to improve reporting efficiency.</li>
+              <li>Analyzed employee termination trends using SQL and Python.</li>
+              <li>Built dashboards and visualization outputs for faster decision-making.</li>
+              <li>Created a Streamlit dashboard to centralize employee insight access.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Selected work</h2>
+          </div>
+        </div>
+        <div class="filter-row" id="filterRow"></div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card primary">
+          <h2 style="margin:0 0 10px; font-size:clamp(1.7rem, 3vw, 2.4rem); letter-spacing:-0.05em;">Looking for someone who understands both structured data work and polished digital presentation?</h2>
+          <div class="contact-list">
+            <a class="contact-link" href="mailto:dpratama0017@gmail.com">
+              <span>Email</span>
+              <strong>dpratama0017@gmail.com</strong>
+            </a>
+            <a class="contact-link" href="https://www.upwork.com/freelancers/~01d7069d89f3a67124" target="_blank" rel="noreferrer">
+              <span>Upwork</span>
+              <strong>Data Analyst profile</strong>
+            </a>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Daffa Pratama. Built as a static GitHub Pages portfolio.</div>
+  </footer>
+
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <div class="eyebrow" id="modalCategory" style="margin-bottom:10px;"></div>
+          <h3 id="modalTitle"></h3>
+          <p id="modalSubtitle" style="margin:8px 0 0; color:var(--text-soft);"></p>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Close">×</button>
+      </div>
+
+      <div class="modal-grid">
+        <div class="viewer">
+          <div class="viewer-stage" id="viewerStage"></div>
+          <div class="thumb-row" id="thumbRow"></div>
+        </div>
+
+        <aside class="detail-panel">
+          <div class="detail-box">
+            <h4>Overview</h4>
+            <p id="modalSummary"></p>
+          </div>
+          <div class="detail-box">
+            <h4>Project details</h4>
+            <div class="kv" id="kvBox"></div>
+          </div>
+          <div class="detail-box">
+            <h4>Highlights</h4>
+            <ul id="modalHighlights"></ul>
+          </div>
+          <div class="detail-box">
+            <h4>Tags</h4>
+            <div class="chips" id="modalTags"></div>
+          </div>
+          <div class="project-actions">
+            <a class="button primary" id="sourceBtn" href="#" target="_blank" rel="noreferrer">Open reference source</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="imageLightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close zoom">×</button>
+      <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous zoomed media">&#10094;</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next zoomed media">&#10095;</button>
+    </div>
+  </div>
+
+  <script>
+    const filters = ["All", "Power BI", "Tableau", "Looker Studio", "Excel","Python"];
+
+const portfolioProjects = [
+  {
+    title: "Chocolate Retail Analytics Dashboard (Unreal Project)",
+    subtitle: "End-to-end retail analytics dashboard with KPI and profitability insights",
+    category: "Power BI / Business Intelligence",
+    filter: ["Power BI"],
+    year: "2026",
+    role: "Data Analyst",
+    summary: "Built an interactive Power BI dashboard for a chocolate retail business, covering executive KPIs, sales trends, product profitability, customer loyalty, and store/geographic performance. Used Power Query for data cleaning, transformation, and modeling, and DAX to create KPI measures for revenue, profit, profit margin, YoY growth, customer insights, and drill-down analysis across category, country, brand, age group, and store type.",
+    highlights: [
+      "Built an end-to-end dashboard covering sales, profit, and customer insights",
+      "Created KPI metrics using DAX such as revenue, profit margin, and YoY growth",
+      "Performed data cleaning, transformation, and modeling using Power Query",
+      "Enabled drill-down analysis across category, country, brand, age group, and store type"
+    ],
+    tags: ["Power BI", "DAX", "Power Query", "Retail Analytics", "Business Intelligence"],
+    media: [
+      { type: "image", src: "Images/chocolate retail dashboard_page-0001 resize.jpg", alt: "Dashboard Preview", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/chocolate retail dashboard_page-0002.jpg", alt: "Dashboard Preview 2", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/chocolate retail dashboard_page-0003.jpg", alt: "Dashboard Preview 3", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/chocolate retail dashboard_page-0004.jpg", alt: "Dashboard Preview 4", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/chocolate retail dashboard_page-0005.jpg", alt: "Dashboard Preview 5", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/chocolate retail dashboard_page-0006.jpg", alt: "Dashboard Preview 6", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" }
+    ]
+  },
+  {
+    title: "Power BI Sales Analysis Dashboard: DAX-Powered KPIs (Unreal Project)",
+    subtitle: "DAX-driven KPI dashboard for sales performance monitoring",
+    category: "Power BI / KPI Analytics",
+    filter: ["Power BI"],
+    year: "2026",
+    role: "Data Analyst",
+    summary: "This Sales Analysis Dashboard is a dummy project built using Kaggle data and developed entirely in Microsoft Power BI. The objective is to provide a single, actionable view of core sales performance, displaying key metrics like Revenue and Profit. DAX was crucial for calculating complex KPIs such as Margin (22.15%) and AOV. The dashboard segments data by time, region, product, and category, including the Price Avg vs Margin analysis. This project showcases proficiency in data modeling, DAX calculation, and transforming raw data into powerful, interactive business intelligence.",
+    highlights: [
+      "Developed advanced KPI calculations using DAX including Margin and AOV",
+      "Built an interactive dashboard for revenue and profit tracking",
+      "Segmented analysis by time, region, product, and category",
+      "Transformed raw Kaggle data into an actionable business intelligence dashboard"
+    ],
+    tags: ["Power BI", "DAX", "KPI Dashboard", "Sales Analytics", "Data Modeling"],
+    media: [
+      { type: "image", src: "Images/dashboard sales US_page-0001.jpg", alt: "Dashboard Preview", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" }
+    ]
+  },
+  {
+    title: "Adidas USA Sales Performance Analysis Dashboard (Unreal Project)",
+    subtitle: "Interactive Tableau dashboard for US sales performance insights",
+    category: "Tableau / Data Visualization",
+    filter: ["Tableau"],
+    year: "2025",
+    role: "Data Analyst",
+    summary: "This project is the Adidas Sales Dashboard in the USA, a dummy project built using Tableau and data sourced from Kaggle. The dashboard's main objective is to provide a comprehensive, interactive view of Adidas's sales performance across the US. It allows stakeholders to quickly analyze key monthly sales trends, identify top-performing product categories, and compare sales and profitability across regions and states. This visualization serves as an effective business intelligence tool for strategic decision-making.",
+    highlights: [
+      "Analyzed US sales trends across regions and product categories",
+      "Built interactive views for monthly, regional, and state-level sales analysis",
+      "Highlighted top-performing product categories and profitability patterns",
+      "Supported strategic decision-making through clear business visualizations"
+    ],
+    tags: ["Tableau", "Data Visualization", "Sales Analysis", "Business Intelligence", "Dashboard"],
+    media: [
+      { type: "image", src: "Images/Screenshot (92).PNG", alt: "Dashboard Preview", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" }
+    ]
+  },
+  {
+    title: "Streamlit Application for Employee Attrition Modeling",
+    subtitle: "Machine learning app for predicting employee resignation probability",
+    category: "Python / Machine Learning",
+    filter: ["Python"],
+    year: "2022",
+    role: "Data Scientist",
+    summary: "I developed an Employee Resignation Prediction application. My process begins by cleaning and consolidating raw HR data in Excel. I then move to Python, where I custom-build and rigorously test advanced machine learning models to find the one that most accurate. The result is delivered through an incredibly accessible and interactive web application, which I created using Streamlit. Now HR can simply input an employee's details and instantly receive their precise resignation probability.thereby enabling proactive HR intervention and retention strategies.",
+    highlights: [
+      "Developed a machine learning model to predict employee resignation probability",
+      "Performed HR data cleaning, consolidation, and preprocessing using Excel and Python",
+      "Built an interactive Streamlit application for easy prediction input and output",
+      "Enabled proactive HR intervention and employee retention strategies"
+    ],
+    tags: ["Python", "Machine Learning", "Streamlit", "Predictive Analytics", "HR Analytics"],
+    media: [
+      { type: "image", src: "Images/a.PNG", alt: "Dashboard Preview", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/b.PNG", alt: "Dashboard Preview 2", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/c.PNG", alt: "Dashboard Preview 3", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" }
+    ]
+  },
+  {
+    title: "Employee Turnover Monitoring Dashboard using streamlit",
+    subtitle: "Interactive HR dashboard for employee turnover monitoring",
+    category: "Python / Data Analytics",
+    filter: ["Python"],
+    year: "2022",
+    role: "Data Analyst",
+    summary: "I built an interactive dashboard to monitor employee turnover. I combined datasets using Excel VLOOKUP, cleaned the data in Python, and developed the application with Streamlit. The dashboard visualizes key HR metrics—including total employees, active vs. terminated, gender, education, age, marital status, departments, employment status, and employee levels—to support data-driven decisions for improving retention.",
+    highlights: [
+      "Built an interactive dashboard to monitor employee turnover metrics",
+      "Combined multiple HR datasets using Excel VLOOKUP and Python preprocessing",
+      "Visualized workforce composition across gender, education, age, department, and status",
+      "Supported HR decision-making with data-driven retention insights"
+    ],
+    tags: ["Python", "Streamlit", "HR Analytics", "Dashboard", "Data Visualization"],
+    media: [
+      { type: "image", src: "Images/1.PNG", alt: "Dashboard Preview", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/2.PNG", alt: "Dashboard Preview 2", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/3.PNG", alt: "Dashboard Preview 3", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" },
+      { type: "image", src: "Images/4.PNG", alt: "Dashboard Preview 4", style: "width: 100%; height: 500px; object-fit: contain; background-color: #f4f4f4; display: block;" }
+    ]
+  }
+];
+
+    const filterRow = document.getElementById('filterRow');
+    const projectsGrid = document.getElementById('projectsGrid');
+    const modal = document.getElementById('projectModal');
+    const viewerStage = document.getElementById('viewerStage');
+    const thumbRow = document.getElementById('thumbRow');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalSummary = document.getElementById('modalSummary');
+    const modalHighlights = document.getElementById('modalHighlights');
+    const modalTags = document.getElementById('modalTags');
+    const kvBox = document.getElementById('kvBox');
+    const sourceBtn = document.getElementById('sourceBtn');
+    const closeModal = document.getElementById('closeModal');
+    const year = document.getElementById('year');
+    const imageLightbox = document.getElementById('imageLightbox');
+    const lightboxMedia = document.getElementById('lightboxMedia');
+    const lightboxClose = document.getElementById('lightboxClose');
+    const lightboxPrev = document.getElementById('lightboxPrev');
+    const lightboxNext = document.getElementById('lightboxNext');
+
+    let activeFilter = 'All';
+    let activeProject = null;
+    let activeMediaIndex = 0;
+
+    year.textContent = new Date().getFullYear();
+
+    function renderFilters() {
+      filterRow.innerHTML = filters.map(filter => `
+        <button class="filter-btn ${filter === activeFilter ? 'active' : ''}" data-filter="${filter}">${filter}</button>
+      `).join('');
+
+      filterRow.querySelectorAll('.filter-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          activeFilter = button.dataset.filter;
+          renderFilters();
+          renderProjects();
+        });
+      });
+    }
+
+    function projectMatches(project) {
+      return activeFilter === 'All' || project.filter.includes(activeFilter);
+    }
+
+    function projectCover(project) {
+      if (project.media.length > 0) {
+        const firstMedia = project.media[0];
+        if (firstMedia.type === 'image') {
+          return `<img src="${firstMedia.src}" alt="${firstMedia.alt || project.title}">`;
+        }
+      }
+      return `
+        <div class="cover-placeholder">
+          <div>
+            <strong style="display:block; font-size:1.05rem; color:var(--text); margin-bottom:6px;">${project.title}</strong>
+            <span>Open project to browse the full gallery and add more media later.</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProjects() {
+      const visible = portfolioProjects.filter(projectMatches);
+      projectsGrid.innerHTML = visible.map((project, index) => `
+        <article class="project-card">
+          <div class="project-cover">${projectCover(project)}</div>
+          <div class="project-body">
+            <div class="project-top">
+              <div>
+                <div class="eyebrow" style="margin-bottom:10px;">${project.category}</div>
+                <h3>${project.title}</h3>
+              </div>
+              <div class="project-index">${String(index + 1).padStart(2, '0')}</div>
+            </div>
+            <p>${project.summary}</p>
+            <div class="chips">
+              ${project.tags.slice(0, 4).map(tag => `<span class="chip">${tag}</span>`).join('')}
+            </div>
+            <div class="project-actions">
+              <button type="button" class="button primary open-project" data-title="${project.title}">Open project</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      projectsGrid.querySelectorAll('.open-project').forEach(button => {
+        button.addEventListener('click', () => {
+          const project = portfolioProjects.find(item => item.title === button.dataset.title);
+          if (project) openProject(project);
+        });
+      });
+    }
+
+    function hasMedia(project) {
+      return Array.isArray(project.media) && project.media.length > 0;
+    }
+
+    function goToMedia(nextIndex) {
+      if (!activeProject || !hasMedia(activeProject)) return;
+      const total = activeProject.media.length;
+      activeMediaIndex = (nextIndex + total) % total;
+      renderStage(activeProject, activeMediaIndex);
+      renderThumbs(activeProject);
+      if (imageLightbox.classList.contains('open')) {
+        renderLightbox();
+      }
+    }
+
+    function renderLightbox() {
+      if (!activeProject || !hasMedia(activeProject)) return;
+      const media = activeProject.media[activeMediaIndex];
+      if (!media) return;
+
+      if (media.type === 'video') {
+        if (media.src.includes('youtube.com') || media.src.includes('youtu.be')) {
+          lightboxMedia.innerHTML = `<iframe src="${media.embed || media.src}" allowfullscreen title="${activeProject.title} zoomed video"></iframe>`;
+        } else {
+          lightboxMedia.innerHTML = `<video controls autoplay src="${media.src}"></video>`;
+        }
+      } else {
+        lightboxMedia.innerHTML = `<img src="${media.src}" alt="${media.alt || activeProject.title}">`;
+      }
+
+      const canNavigate = activeProject.media.length > 1;
+      lightboxPrev.style.display = canNavigate ? 'grid' : 'none';
+      lightboxNext.style.display = canNavigate ? 'grid' : 'none';
+    }
+
+    function openLightbox() {
+      if (!activeProject || !hasMedia(activeProject)) return;
+      imageLightbox.classList.add('open');
+      imageLightbox.setAttribute('aria-hidden', 'false');
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      imageLightbox.classList.remove('open');
+      imageLightbox.setAttribute('aria-hidden', 'true');
+      lightboxMedia.innerHTML = '';
+    }
+
+    function renderStage(project, index) {
+      const media = project.media[index];
+      if (!media) {
+        viewerStage.innerHTML = `
+          <div class="cover-placeholder" style="width:calc(100% - 24px); height:calc(100% - 24px);">
+            <div>
+              <strong style="display:block; color:var(--text); margin-bottom:8px;">Ready for more media</strong>
+              <span>Add image URLs to this project's media array later and the gallery slider will update automatically.</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const canNavigate = project.media.length > 1;
+      let content = '';
+
+      if (media.type === 'video') {
+        if (media.src.includes('youtube.com') || media.src.includes('youtu.be')) {
+          content = `<iframe src="${media.embed || media.src}" allowfullscreen title="${project.title} video"></iframe>`;
+        } else {
+          content = `<video controls src="${media.src}"></video>`;
+        }
+      } else {
+        content = `
+          <img src="${media.src}" alt="${media.alt || project.title}">
+          <button type="button" class="viewer-zoom" id="openZoom" aria-label="Zoom image">Zoom image</button>
+        `;
+      }
+
+      viewerStage.innerHTML = `
+        ${canNavigate ? '<button type="button" class="viewer-nav prev" id="prevMedia" aria-label="Previous media">&#10094;</button>' : ''}
+        ${content}
+        ${canNavigate ? '<button type="button" class="viewer-nav next" id="nextMedia" aria-label="Next media">&#10095;</button>' : ''}
+      `;
+
+      const prevBtn = document.getElementById('prevMedia');
+      const nextBtn = document.getElementById('nextMedia');
+
+      if (prevBtn) prevBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        prevBtn.blur();
+        goToMedia(activeMediaIndex - 1);
+      });
+      if (nextBtn) nextBtn.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        nextBtn.blur();
+        goToMedia(activeMediaIndex + 1);
+      });
+
+      const zoomBtn = document.getElementById('openZoom');
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          openLightbox();
+        });
+      }
+    }
+
+    function renderThumbs(project) {
+      if (!project.media.length) {
+        thumbRow.innerHTML = '';
+        return;
+      }
+      thumbRow.innerHTML = project.media.map((media, index) => `
+        <button type="button" class="thumb ${index === activeMediaIndex ? 'active' : ''}" data-index="${index}" aria-label="Open media ${index + 1}">
+          ${media.type === 'image'
+            ? `<img src="${media.src}" alt="${media.alt || project.title}">`
+            : `<div class="cover-placeholder" style="width:100%; height:100%; border:none; border-radius:0; font-size:0.8rem;">Video</div>`}
+        </button>
+      `).join('');
+
+      thumbRow.querySelectorAll('.thumb').forEach(button => {
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          activeMediaIndex = Number(button.dataset.index);
+          renderStage(project, activeMediaIndex);
+          renderThumbs(project);
+        });
+      });
+
+      // Keep thumbnails stable and avoid automatic scrolling when switching media.
+    }
+
+    function openProject(project) {
+      activeProject = project;
+      activeMediaIndex = 0;
+      modalTitle.textContent = project.title;
+      modalSubtitle.textContent = project.subtitle;
+      modalCategory.textContent = project.category;
+      modalSummary.textContent = project.summary;
+      modalHighlights.innerHTML = project.highlights.map(item => `<li>${item}</li>`).join('');
+      modalTags.innerHTML = project.tags.map(tag => `<span class="chip">${tag}</span>`).join('');
+      kvBox.innerHTML = `
+        <div class="kv-row"><span>Year</span><strong>${project.year}</strong></div>
+        <div class="kv-row"><span>Role</span><strong>${project.role}</strong></div>
+        <div class="kv-row"><span>Category</span><strong>${project.category}</strong></div>
+        <div class="kv-row"><span>Media on site</span><strong>${project.media.length ? project.media.length : 'Add later'}</strong></div>
+      `;
+      if (project.sourceUrl) {
+        sourceBtn.href = project.sourceUrl;
+        sourceBtn.textContent = project.sourceLabel || 'Open source';
+        sourceBtn.style.display = 'inline-flex';
+      } else {
+        sourceBtn.removeAttribute('href');
+        sourceBtn.style.display = 'none';
+      }
+      renderStage(project, activeMediaIndex);
+      renderThumbs(project);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeProject() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+      activeProject = null;
+    }
+
+    closeModal.addEventListener('click', closeProject);
+    modal.addEventListener('click', event => {
+      if (event.target === modal) closeProject();
+    });
+    window.addEventListener('keydown', event => {
+      if (!modal.classList.contains('open')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (imageLightbox.classList.contains('open')) {
+          closeLightbox();
+        } else {
+          closeProject();
+        }
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        goToMedia(activeMediaIndex - 1);
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        goToMedia(activeMediaIndex + 1);
+      }
+      if (event.key === 'ArrowUp' || event.key === 'ArrowDown' || event.key === ' ') {
+        event.preventDefault();
+      }
+    });
+
+    lightboxClose.addEventListener('click', (event) => {
+      event.preventDefault();
+      closeLightbox();
+    });
+
+    imageLightbox.addEventListener('click', (event) => {
+      if (event.target === imageLightbox) closeLightbox();
+    });
+
+    lightboxPrev.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goToMedia(activeMediaIndex - 1);
+    });
+
+    lightboxNext.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      goToMedia(activeMediaIndex + 1);
+    });
+
+    renderFilters();
+    renderProjects();
+  </script>
+</body>
+</html>
